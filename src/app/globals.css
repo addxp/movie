@@ -61,6 +61,10 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
+  /* nunca deixa a página rolar para os lados (âncoras como #player e o foco do controle
+     da TV empurravam a tela horizontalmente quando algum elemento passava da largura) */
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
@@ -71,7 +75,8 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Textura de grão de filme — bem mais visível que antes */
